@@ -1,0 +1,24 @@
+import { Request, Response } from "express";
+export declare function revokeMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function createConversation(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function listConversations(req: Request, res: Response): Promise<void>;
+export declare function listMessages(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function getOpponentInfo(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function createMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function editMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function deleteMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function addReaction(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function removeReaction(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function pinMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function unpinMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function starMessage(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function searchMessages(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function markAsRead(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function addMembers(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function removeMember(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function updateGroupInfo(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function makeAdmin(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function removeAdmin(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function leaveGroup(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+export declare function getUnreadCount(req: Request, res: Response): Promise<Response<any, Record<string, any>> | undefined>;
+//# sourceMappingURL=conversations.controller.d.ts.map

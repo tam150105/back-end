@@ -1,0 +1,1 @@
+{"version":3,"file":"ownership.middleware.d.ts","sourceRoot":"","sources":["../../src/middlewares/ownership.middleware.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,QAAQ,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAE1D;;;;GAIG;AACH,wBAAgB,kBAAkB,CAChC,OAAO,EAAE,MAAM,EAAE,wCAAwC;AACzD,GAAG,OAAO,EAAE,KAAK,CAAC,OAAO,GAAG,SAAS,CAAC,IAE5B,KAAK,OAAO,EAAE,KAAK,QAAQ,EAAE,MAAM,YAAY,oDAiB1D"}

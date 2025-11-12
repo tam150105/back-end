@@ -1,0 +1,1 @@
+{"version":3,"file":"validateEmail.d.ts","sourceRoot":"","sources":["../../src/middlewares/validateEmail.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,QAAQ,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAC1D,wBAAgB,aAAa,CAAC,GAAG,EAAE,OAAO,EAAE,GAAG,EAAE,QAAQ,EAAE,IAAI,EAAE,YAAY,kDAW5E"}

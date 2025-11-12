@@ -1,0 +1,93 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create .env from GitHub Secrets
+        run: |
+          cat > .env << 'EOF'
+          NODE_ENV=production
+          PORT=${{ secrets.PORT }}
+          MONGO_URI=${{ secrets.MONGO_URI }}
+          JWT_ACCESS_SECRET=${{ secrets.JWT_ACCESS_SECRET }}
+          JWT_REFRESH_SECRET=${{ secrets.JWT_REFRESH_SECRET }}
+          JWT_ACCESS_EXPIRES=${{ secrets.JWT_ACCESS_EXPIRES }}
+          JWT_REFRESH_EXPIRES=${{ secrets.JWT_REFRESH_EXPIRES }}
+          AWS_REGION=${{ secrets.AWS_REGION }}
+          S3_BUCKET=${{ secrets.S3_BUCKET }}
+          FRONTEND_ORIGIN=${{ secrets.FRONTEND_ORIGIN }}
+          EMAIL_HOST=${{ secrets.EMAIL_HOST }}
+          EMAIL_PORT=${{ secrets.EMAIL_PORT }}
+          EMAIL_USER=${{ secrets.EMAIL_USER }}
+          EMAIL_PASS=${{ secrets.EMAIL_PASS }}
+          EMAIL_FROM=${{ secrets.EMAIL_FROM }}
+          OTP_EXP_MINUTES=${{ secrets.OTP_EXP_MINUTES }}
+          REQUIRE_EMAIL_VERIFICATION=${{ secrets.REQUIRE_EMAIL_VERIFICATION }}
+          S3_PUBLIC_BASE=${{ secrets.S3_PUBLIC_BASE }}
+          EOF
+
+      - name: Upload code to EC2
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          APP_DIR:  ${{ secrets.APP_DIR }}
+        run: |
+          # Setup SSH directory and key
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          
+          # Write SSH key with proper formatting
+          echo "$SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          
+          # Add host to known_hosts
+          ssh-keyscan -H $EC2_HOST >> ~/.ssh/known_hosts 2>/dev/null
+          
+          # Test SSH connection with verbose output for debugging
+          echo "Testing SSH connection..."
+          ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no -o ConnectTimeout=10 $EC2_USER@$EC2_HOST "echo 'SSH connection successful on \$(hostname)'"
+          
+          # Upload code using rsync
+          echo "Uploading code..."
+          rsync -avz --delete \
+            --exclude ".git" \
+            --exclude "node_modules" \
+            --exclude ".github" \
+            -e "ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no -o ConnectTimeout=10" \
+            ./ $EC2_USER@$EC2_HOST:$APP_DIR/
+          
+          # Upload environment file
+          echo "Uploading environment file..."
+          scp -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no -o ConnectTimeout=10 ./.env $EC2_USER@$EC2_HOST:$APP_DIR/.env
+
+      - name: Install deps & restart PM2
+        env:
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          APP_DIR:  ${{ secrets.APP_DIR }}
+        run: |
+          echo "Installing dependencies and restarting PM2..."
+          ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no -o ConnectTimeout=10 $EC2_USER@$EC2_HOST "
+            set -e
+            cd $APP_DIR
+            echo 'Installing dependencies...'
+            npm ci --only=production || npm ci
+            echo 'Building application...'
+            npm run build || true
+            echo 'Starting/restarting PM2...'
+            if [ -f ecosystem.config.js ]; then
+              pm2 start ecosystem.config.js || pm2 restart all
+            else
+              pm2 start dist/server.js --name day2 || pm2 restart day2
+            fi
+            echo 'Deployment completed successfully!'
+          "

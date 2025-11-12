@@ -1,0 +1,1 @@
+{"version":3,"file":"global.js","sourceRoot":"","sources":["../../src/socket/global.ts"],"names":[],"mappings":";;AAIA,kCAEC;AAED,kCAEC;AARD,IAAI,QAAQ,GAA0B,IAAI,CAAC;AAE3C,SAAgB,WAAW,CAAC,EAAkB;IAC5C,QAAQ,GAAG,EAAE,CAAC;AAChB,CAAC;AAED,SAAgB,WAAW;IACzB,OAAO,QAAQ,CAAC;AAClB,CAAC"}
